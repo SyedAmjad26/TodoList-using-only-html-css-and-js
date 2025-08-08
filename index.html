@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo-List</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(to top left, #6600cc 0%, #ffcc99 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .todo {
+            background-color: white;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .title {
+            display: flex;
+            margin-top: 5px;
+            justify-content: space-between;
+        }
+
+        .title h1 {
+            font-size: 30px;
+            color: #4d4c4c;
+        }
+
+        .title img {
+            width: 50px;
+        }
+
+        .display {
+            margin-top: 20px;
+        }
+
+        .display input {
+            border: 1px solid #c0c0c0;
+            border: 0;
+            outline: 0;
+            font-size: 30px;
+            padding: 5px;
+            border-radius: 20px;
+
+        }
+
+        .display button {
+            background-color: rgb(227, 111, 70);
+            width: 102px;
+            height: 50px;
+            font-size: 20px;
+            color: white;
+            padding: 5px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+        }
+
+        p {
+            font-size: 30px;
+            margin: 7px;
+            padding: 3px;
+            cursor: pointer;
+        }
+
+        .checked {
+            text-decoration: line-through;
+        }
+
+        .tasks {
+            display: flex;
+            position: relative;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .tasks img {
+            width: 20px;
+            height: 35px;
+            margin-right: 5px;
+            margin-left: 5px;
+        }
+
+        p {
+            font-size: 35px;
+            position: relative;
+        }
+
+        span {
+            position: absolute;
+            right: 9px;
+            top: 27px;
+            font-size: 20px;
+        }
+
+        p {
+            display: flex;
+            align-items: center;
+        }
+
+        p img {
+            width: 40px;
+            height: 55px;
+            margin-right: 5px;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="todo">
+            <div class="title">
+                <h1>To-Do List</h1> <img src="icon.png" alt="">
+            </div>
+            <div class="display">
+                <input type="text" placeholder="enter your task...">
+                <button class="btn">Add</button>
+            </div>
+            <div class="taskContainer">
+                
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let addBtn = document.querySelector(".btn");
+        let inputBox = document.querySelector("input");
+        let tasksContainer = document.querySelector(".taskContainer");
+        let pp = document.querySelector(".unchecked");
+
+        
+        addBtn.addEventListener("click", function (e) {
+            if (inputBox.value.length > 3) {
+                let p = document.createElement("p");
+                let img = document.createElement("img");
+                let span = document.createElement("span");
+                p.classList.add("unchecked");
+                img.src = "unchecked.png";
+                span.innerHTML = "X";
+                p.appendChild(img);
+                p.appendChild(document.createTextNode(inputBox.value));
+                console.log(document.createTextNode(inputBox.value))
+                inputBox.value = "";
+                p.appendChild(span);
+                tasksContainer.appendChild(p);
+                console.log(p);
+            }
+        })
+
+        tasksContainer.addEventListener("click",function(e){
+            console.log("this is was")
+             if (e.target.tagName === "SPAN") {
+                e.target.parentElement.remove();
+                return;
+            }
+
+            if(e.target.tagName==="P"){
+            let p=e.target;
+                let img=p.querySelector("img");
+                if(p.classList.contains("unchecked")){
+                    img.src="checked.png";
+                    p.classList.remove("unchecked");
+                    p.classList.add("checked");
+                }
+                else{
+                    p.classList.remove("checked");
+                    p.classList.add("unchecked");
+                    img.src="unchecked.png";
+                }
+                return;
+            }
+             if(e.target.tagName==="IMG"){
+                let img=e.target;
+                let p=e.target.parentElement;
+                if(p.classList.contains("unchecked")){
+                    img.src="checked.png";
+                    p.classList.remove("unchecked");
+                    p.classList.add("checked");
+                }
+                else{
+                    p.classList.remove("checked");
+                    p.classList.add("unchecked");
+                    img.src="unchecked.png";
+                }
+                return;
+            }
+        })
+    </script>
+</body>
+
+</html>
